@@ -331,33 +331,6 @@ $$('.project').forEach(p => {
   box.addEventListener('close', () => { if (!box.open) clear(); });
 })();
 
-/* ---------- contribution map: stays hidden if unavailable ---------- */
-async function showYear() {
-  try {
-    const r = await fetch('https://github-contributions-api.jogruber.de/v4/AR10129?y=last');
-    if (!r.ok) return;
-    const { total, contributions: days } = await r.json(), map = $('#year-map'), note = $('#day-note');
-    const at = d => new Date(d.date + 'T00:00'), count = n => `${n.toLocaleString('en')} ${n === 1 ? 'contribution' : 'contributions'}`;
-    const weeks = []; let week;
-    for (const d of days) {
-      const date = at(d);
-      if (!week || date.getDay() === 0) weeks.push(week = document.createElement('div'));
-      week.className = 'week';
-      const dot = document.createElement('i');
-      dot.className = 'l' + d.level; dot.style.gridRow = date.getDay() + 1;
-      dot.dataset.note = `${d.count ? count(d.count) : 'No contributions'} on ${date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`;
-      if (date.getDate() === 1) { const b = document.createElement('b'); b.textContent = date.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 3); week.append(b); }
-      week.append(dot);
-    }
-    const sum = count(total.lastYear) + ' in the last year';
-    map.replaceChildren(...weeks.slice(-53)); map.setAttribute('aria-label', 'GitHub contribution map: ' + sum); note.textContent = sum;
-    map.addEventListener('pointerover', e => { if (e.target.dataset.note) note.textContent = e.target.dataset.note; });
-    map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') note.textContent = sum; });
-    $('#activity').hidden = false;
-  } catch {}
-}
-showYear();
-
 /* ---------- visit count: stays hidden if unavailable ---------- */
 async function showVisits() {
   try {
