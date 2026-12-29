@@ -312,21 +312,23 @@ $$('.project').forEach(p => {
   });
 });
 
-/* ---------- demo videos: YouTube loads only once someone presses play ---------- */
+/* ---------- demo videos: each file loads only once someone presses play ---------- */
 (() => {
   const box = $('#cinema'), screen = $('#screen');
+  const clear = () => { screen.querySelector('video')?.pause(); screen.replaceChildren(); };
   $$('[data-video]').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
     e.preventDefault();
-    const { video, name } = a.dataset, f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&playsinline=1`;
-    f.title = name + ' demo video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    const { name } = a.dataset, file = name.toLowerCase(), v = document.createElement('video');
+    v.src = `videos/${file}.mp4`; v.poster = `images/${file}.webp`;
+    v.controls = v.autoplay = v.playsInline = true;
+    v.setAttribute('aria-label', name + ' demo video');
     $('#film').textContent = name; $('#yt').href = a.href;
-    screen.replaceChildren(f); box.showModal();
+    clear(); screen.append(v); box.showModal();
   }));
   $('#shut').addEventListener('click', () => box.close());
   box.addEventListener('click', e => { if (e.target !== box) return; const b = box.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) box.close(); });
-  box.addEventListener('close', () => { if (!box.open) screen.replaceChildren(); });
+  box.addEventListener('close', () => { if (!box.open) clear(); });
 })();
 
 /* ---------- visit count: stays hidden if unavailable ---------- */
