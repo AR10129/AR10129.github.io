@@ -302,6 +302,16 @@ if (!calm) $$('.shot').forEach(s => {
   s.addEventListener('pointerleave', () => { s.style.setProperty('--x', '0deg'); s.style.setProperty('--y', '0deg'); });
 });
 
+/* ---------- analytics events ---------- */
+function track(path, title) { try { window.goatcounter?.count?.({ path, title, event: true }); } catch {} }
+$$('.project').forEach(p => {
+  const name = p.querySelector('[data-name]').dataset.name;
+  p.querySelectorAll('a').forEach(a => {
+    const demo = 'video' in a.dataset;
+    if (demo || a.textContent.includes('Try it live')) a.addEventListener('click', () => track(`${demo ? 'demo' : 'live'}-${name.toLowerCase()}`, `${demo ? 'Watch demo' : 'Try it live'}: ${name}`));
+  });
+});
+
 /* ---------- demo videos: YouTube loads only once someone presses play ---------- */
 (() => {
   const box = $('#cinema'), screen = $('#screen');
@@ -367,7 +377,7 @@ $$('.magnet').forEach(m => {
       if (email) body.email = email;
       const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
       if (!r.ok || !(await r.json()).success) throw 0;
-      last = now; stamp(); status.textContent = 'Posted! It’s on its way to my inbox. Thank you.';
+      last = now; stamp(); track('postcard-sent', 'Postcard sent'); status.textContent = 'Posted! It’s on its way to my inbox. Thank you.';
     } catch {
       const a = document.createElement('a'); a.href = mailto; a.textContent = 'Send it from your email app';
       status.replaceChildren('That didn’t go through, but your message is still here. ', a, ' or try again.');
