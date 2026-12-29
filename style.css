@@ -143,6 +143,7 @@ ul{list-style:none;padding:0}
 
 /* contact */
 .contact{padding-bottom:90px}
+.foot{margin-top:-46px;padding-bottom:28px;font-size:14px;color:var(--soft)}
 .contact h2{margin-bottom:10px}
 .card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin:30px 0 28px;padding:30px 0;border-radius:6px;background:linear-gradient(115deg,#fffefa,#fbf8f0);box-shadow:0 0 0 1px #1b1c1f14,0 1px 2px #1b1c1f1a,0 24px 40px -22px #1b1c1f52}
 .letter{display:flex;flex-direction:column;padding:0 30px}

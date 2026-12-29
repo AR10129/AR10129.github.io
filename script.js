@@ -329,6 +329,16 @@ $$('.project').forEach(p => {
   box.addEventListener('close', () => { if (!box.open) screen.replaceChildren(); });
 })();
 
+/* ---------- visit count: stays hidden if unavailable ---------- */
+async function showVisits() {
+  try {
+    const r = await fetch('https://ayushi.goatcounter.com/counter/%2F.json');
+    const n = r.ok && Number((await r.json()).count.replace(/\D/g, ''));
+    if (n) { $('#foot').textContent = `${n.toLocaleString('en')} ${n === 1 ? 'visit' : 'visits'} so far`; $('#foot').hidden = false; }
+  } catch {}
+}
+showVisits();
+
 /* ---------- magnets ---------- */
 $$('.magnet').forEach(m => {
   let p = null, x = 0, y = 0;
