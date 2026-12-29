@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayushi Raj, software and AI engineer</title>
+<meta name="description" content="Ayushi Raj builds backends and AI tools. See three working projects and the code behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0522f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="col top">
+  <a class="home" href="#top">Ayushi Raj</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="switch" id="sound" type="button" role="switch" aria-checked="true" aria-label="Sound effects">
+    <span class="switch-word">Sound</span><span class="track"><span class="nub"></span></span>
+  </button>
+</header>
+
+<main id="top">
+  <section class="col hero" aria-label="Introduction">
+    <div class="machine">
+      <button class="cat" id="cat" type="button" aria-label="Pet the cat">
+        <svg viewBox="0 0 160 152" aria-hidden="true">
+          <g class="tail"><path d="M124 92C148 97 143 118 137 128C132 137 139 146 148 141"/></g>
+          <path class="fur" d="M28 101C20 72 44 55 78 55C116 55 139 74 134 101Z"/>
+          <g class="head">
+            <path class="fur edge" d="M28 52C27 40 28 24 31 14C32 10 36 10 39 13L50 24C55 22.5 62 22.5 67 24L78 13C81 10 85 10 86 14C89 24 90 40 89 52C88 70 74 78 58.5 78C43 78 29 70 28 52Z"/>
+            <path class="ear" d="M35 27V20L42 26.5ZM82 27V20L75 26.5Z"/>
+            <g class="eyes"><circle cx="45" cy="49" r="8.5"/><circle cx="72" cy="49" r="8.5"/><g class="pupils"><ellipse cx="45" cy="49" rx="4" ry="6.4"/><ellipse cx="72" cy="49" rx="4" ry="6.4"/><circle class="glint" cx="46.6" cy="46" r="1.6"/><circle class="glint" cx="73.6" cy="46" r="1.6"/></g></g>
+            <g class="lids"><path d="M37 50Q45 56 53 50M64 50Q72 56 80 50"/></g>
+            <path class="nose" d="M55.5 60h6l-3 3.4z"/>
+            <ellipse class="mouth" cx="58.5" cy="67" rx="4.6" ry="4.4"/>
+            <path class="whisker" d="M34 60l-16-3M34 64l-15 3M83 60l16-3M83 64l15 3"/>
+          </g>
+          <path class="fur edge" d="M36 100C35 91 53 91 52 100C52 109 36 109 36 100ZM62 100C61 91 79 91 78 100C78 109 62 109 62 100Z"/>
+        </svg>
+        <span class="zz" aria-hidden="true">z</span>
+      </button>
+      <div class="bezel"><canvas id="board" role="img" aria-label="Flip-dot display: a girl with glasses, next to a handwritten hello"></canvas></div>
+      <div class="keys" role="group" aria-label="Change the display">
+        <button class="key hot" type="button" data-show="hello">Hello</button>
+        <button class="key" type="button" data-show="do">What I do</button>
+        <button class="key" type="button" data-show="open">Open to</button>
+        <button class="key" type="button" data-show="play">Play snake</button>
+        <button class="key" type="button" data-show="draw">Draw</button>
+      </div>
+      <p class="tip" id="tip" role="status"></p>
+    </div>
+
+    <h1>Ayushi Raj</h1>
+    <p class="role">Software and AI engineer</p>
+    <p class="intro">I build backends and AI tools, and I like being able to prove they work. Every project below is live, so you can try it yourself.</p>
+    <p class="open"><strong>Available for a 6-month internship from January 2027.</strong> Also open to full-time AI and software roles.</p>
+    <div class="actions">
+      <a class="btn dark" href="#contact">Get in touch</a>
+      <a class="btn" href="https://github.com/AR10129">GitHub</a>
+    </div>
+  </section>
+
+  <section class="col" id="work">
+    <h2>Work</h2>
+
+    <article class="project">
+      <a class="shot" href="https://youtu.be/di9D2ulXoPE" data-video="di9D2ulXoPE" data-name="paperProof" tabindex="-1" aria-hidden="true"><img src="images/paperproof.webp" width="984" height="615" alt=""><span class="play"></span><span class="time">1 min</span></a>
+      <div>
+        <h3>paperProof</h3>
+        <p>Reads invoices, receipts and contracts, and shows the exact line behind every value. If the numbers don’t add up, it asks a person.</p>
+        <div class="actions"><a class="btn dark small" href="https://youtu.be/di9D2ulXoPE" data-video="di9D2ulXoPE" data-name="paperProof"><span class="tri"></span>Watch demo<span class="sr"> of paperProof, about one minute</span></a><a class="btn small" href="https://ar10129.github.io/paperProof/" target="_blank" rel="noopener">Try it live<span class="sr">: paperProof, opens in a new tab</span></a></div>
+        <details><summary>How it’s built</summary><p>A Go API, Python workers and PostgreSQL. On 20 invoices with layouts kept aside for testing, its accuracy score (field F1) went from 70 in the first version to 93 now.</p></details>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="shot" href="https://youtu.be/qVWs0IuOmYQ" data-video="qVWs0IuOmYQ" data-name="GoMorph" tabindex="-1" aria-hidden="true"><img src="images/gomorph.webp" width="984" height="615" alt="" loading="lazy"><span class="play"></span><span class="time">47 sec</span></a>
+      <div>
+        <h3>GoMorph</h3>
+        <p>Turns the file you have into the file you need. It handles documents, images, video, audio and archives, with no sign-up.</p>
+        <div class="actions"><a class="btn dark small" href="https://youtu.be/qVWs0IuOmYQ" data-video="qVWs0IuOmYQ" data-name="GoMorph"><span class="tri"></span>Watch demo<span class="sr"> of GoMorph, 47 seconds</span></a><a class="btn small" href="https://go-morph.vercel.app" target="_blank" rel="noopener">Try it live<span class="sr">: GoMorph, opens in a new tab</span></a></div>
+        <details><summary>How it’s built</summary><p>A Go API hands each job to background workers through a Redis queue. PostgreSQL keeps the true record, so if a worker dies halfway, another one picks the job up.</p></details>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="shot" href="https://youtu.be/Skc-HrM9icQ" data-video="Skc-HrM9icQ" data-name="Interleave" tabindex="-1" aria-hidden="true"><img src="images/interleave.webp" width="984" height="615" alt="" loading="lazy"><span class="play"></span><span class="time">42 sec</span></a>
+      <div>
+        <h3>Interleave</h3>
+        <p>Some bugs only appear when things happen in one unlucky order. Interleave finds that order and replays it, every time.</p>
+        <div class="actions"><a class="btn dark small" href="https://youtu.be/Skc-HrM9icQ" data-video="Skc-HrM9icQ" data-name="Interleave"><span class="tri"></span>Watch demo<span class="sr"> of Interleave, 42 seconds</span></a><a class="btn small" href="https://ar10129.github.io/interleave/" target="_blank" rel="noopener">Try it live<span class="sr">: Interleave, opens in a new tab</span></a></div>
+        <details><summary>How it’s built</summary><p>A Go library that decides which goroutine runs next and skips orders that can’t change the result. In the dining philosophers problem, that cuts 6,501 orders to 6. The demo runs in your browser with WebAssembly.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <section class="col" id="achievements">
+    <h2>Achievements</h2>
+    <ul class="awards">
+      <li class="award " style="--c:#2f6fd0"><div><svg viewBox="0 0 160 100" aria-hidden="true"><text x="80" y="70" text-anchor="middle" font-size="62" font-weight="600" fill="#fff" letter-spacing="-2">328</text></svg><strong>National rank<span class="sr"> 328</span></strong><span>ICPC Algoqueen 2026</span></div></li>
+      <li class="award " style="--c:#277f51"><div><svg viewBox="0 0 160 100" aria-hidden="true"><g stroke="#bfe6cf" stroke-width="5" stroke-linecap="round"><path d="M80 74V20" transform="rotate(-80 80 82)"/><path d="M80 74V20" transform="rotate(-60 80 82)"/><path d="M80 74V20" transform="rotate(-40 80 82)"/><path d="M80 74V20" transform="rotate(-20 80 82)"/><path d="M80 74V20" transform="rotate(0 80 82)"/><path d="M80 74V20" transform="rotate(20 80 82)"/><path d="M80 74V20" transform="rotate(40 80 82)"/><path d="M80 74V20" transform="rotate(60 80 82)"/><path d="M80 74V20" transform="rotate(80 80 82)"/></g><path d="M46 92a34 34 0 0 1 68 0z" fill="#ffd45e"/><path d="M14 92H146" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><strong>Selected</strong><span>Amazon ML Summer School 2026</span></div></li>
+      <li class="award dark" style="--c:#f7bd3b"><div><svg viewBox="0 0 160 100" aria-hidden="true"><g stroke="#2b22052e" stroke-width="11" stroke-linecap="round"><path d="M22 18H138M22 50H138M22 82H138M36 8V92M80 8V92M124 8V92"/></g><path d="M36 92V50H80V18H138" fill="none" stroke="#1f2024" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="138" cy="18" r="8" fill="#f0522f"/></svg><strong>National finalist</strong><span>Flipkart Gridlock 2.0</span></div></li>
+      <li class="award " style="--c:#6a4fc9"><div><svg viewBox="0 0 160 100" aria-hidden="true"><g fill="none" stroke="#cfc4f7" stroke-width="5" stroke-linecap="round"><path d="M112 38A36 36 0 0 0 46 40M48 64a36 36 0 0 0 66 -2"/><path d="M114 22v17H97M46 80V63h17"/></g><circle cx="80" cy="51" r="13" fill="#ffd45e"/></svg><strong>National finalist</strong><span>Meta PyTorch OpenEnv Hackathon 2026</span></div></li>
+    </ul>
+    <ul class="also">
+      <li>500+ problems solved on LeetCode</li>
+      <li>3-star on CodeChef</li>
+      <li>Pupil on Codeforces</li>
+      <li>Certificate of Merit, Summer Analytics 2024, IIT&nbsp;Guwahati</li>
+    </ul>
+  </section>
+
+  <section class="col" id="tools">
+    <h2>What I work with</h2>
+    <div class="fridge" id="fridge">
+      <span class="magnet lang" style="--r:-4deg">Go</span>
+      <span class="magnet lang" style="--r:3deg">Python</span>
+      <span class="magnet lang" style="--r:-2deg">C++</span>
+      <span class="magnet lang" style="--r:4deg">SQL</span>
+      <span class="magnet lang" style="--r:2deg">TypeScript</span>
+      <span class="magnet ai" style="--r:4deg">PyTorch</span>
+      <span class="magnet ai" style="--r:2deg">LangChain</span>
+      <span class="magnet ai" style="--r:-3deg">RAG</span>
+      <span class="magnet ai" style="--r:5deg">scikit-learn</span>
+      <span class="magnet ai" style="--r:-1deg">NumPy</span>
+      <span class="magnet ai" style="--r:3deg">Pandas</span>
+      <span class="magnet web" style="--r:5deg">React</span>
+      <span class="magnet web" style="--r:-1deg">FastAPI</span>
+      <span class="magnet web" style="--r:3deg">Gin</span>
+      <span class="magnet web" style="--r:-4deg">REST APIs</span>
+      <span class="magnet ops" style="--r:-4deg">PostgreSQL</span>
+      <span class="magnet ops" style="--r:2deg">Redis</span>
+      <span class="magnet ops" style="--r:-4deg">AWS S3</span>
+      <span class="magnet ops" style="--r:3deg">Docker</span>
+      <span class="magnet ops" style="--r:-2deg">Git</span>
+    </div>
+    <p class="legend"><span class="lang">Languages</span><span class="ai">AI and data</span><span class="web">Web and APIs</span><span class="ops">Storage and cloud</span></p>
+    <p class="hint">They’re magnets. Move them around.</p>
+  </section>
+
+  <section class="col" id="research">
+    <h2>Research</h2>
+    <p class="wide">An app that analyses live video is a chain of dependent tasks. Each task can run on the device, on a nearby server or in the cloud, and that choice decides how fast the app is, how much battery it uses and what it costs. The hard part is that network speed and server load are only known as ranges.</p>
+    <p class="wide">I developed <span class="nb">DR-IMOEA</span>, an algorithm that searches for the best trade-offs. Across 57 test cases with up to 1,000 tasks, its average error was <span class="nb">28–58%</span> lower than the strongest of eight existing algorithms, at a similar running time. The manuscript is in preparation.</p>
+    <details><summary>The technical part</summary>
+      <p>DR-IMOEA builds on IMOEA-DQN, a recent interval evolutionary algorithm for offloading independent tasks. When tasks depend on each other (a DAG), its convergence ranking stops telling solutions apart once most of them are mutually non-dominated. DR-IMOEA ranks each solution by its best position over weighted Tchebycheff subproblems instead, and mates neighbours in objective space.</p>
+      <p>Error here is mean IGD. It was 58% lower on 12 random DAGs and 28% lower on 45 scientific workflow cases, where DR-IMOEA was significantly better on 43. The lead narrows on the largest workflows.</p>
+      <p>I also tested whether a deep Q-network, with or without a graph attention encoder, could tune the selection during a run. No design beat a fixed setting, so the final method uses neither. <a href="https://github.com/AR10129/GAT-IMOEA-DQN" target="_blank" rel="noopener">Code and benchmarks on GitHub</a></p>
+    </details>
+  </section>
+
+  <section class="col contact" id="contact">
+    <h2>Say hello</h2>
+    <p>Have a 6-month internship from January, a full-time role, a question about a project, or even just a&nbsp;hi? Write me a postcard.</p>
+    <form class="card" id="card" novalidate>
+      <div class="letter">
+        <label class="sr" for="message">Your message</label>
+        <textarea id="message" rows="6" maxlength="900" placeholder="Hi Ayushi,"></textarea>
+        <label class="from">From <input id="from" type="text" maxlength="80" autocomplete="name" placeholder="your name"></label>
+        <label class="from">Reply to <input id="reply" type="email" maxlength="120" autocomplete="email" placeholder="your email (optional)"></label>
+        <input id="botcheck" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      </div>
+      <div class="address">
+        <div class="post" aria-hidden="true">
+          <div class="stamp"><svg viewBox="0 0 117 128"><rect width="117" height="128" fill="#f0522f"/><circle cx="58.5" cy="56" r="44" fill="#f98a66"/><g transform="translate(0 9)"><path d="M28 52C27 40 28 24 31 14C32 10 36 10 39 13L50 24C55 22.5 62 22.5 67 24L78 13C81 10 85 10 86 14C89 24 90 40 89 52C88 70 74 78 58.5 78C43 78 29 70 28 52Z" fill="#1f2024"/><circle cx="45" cy="49" r="8.5" fill="#ffd45e"/><circle cx="72" cy="49" r="8.5" fill="#ffd45e"/><ellipse cx="46" cy="49" rx="4" ry="6.4" fill="#111216"/><ellipse cx="73" cy="49" rx="4" ry="6.4" fill="#111216"/><path d="M55.5 60h6l-3 3.4z" fill="#ee9a91"/></g><text x="9" y="119" fill="#fff" font-size="17" font-weight="600">O(1)</text><text x="108" y="119" fill="#fff" font-size="11" font-weight="500" text-anchor="end">first class</text></svg></div>
+          <svg class="mark" viewBox="0 0 210 100"><g fill="none" stroke="#2b3a67" stroke-width="2.6"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="30" stroke-width="1.6"/><path d="M98 26q13-9 26 0t26 0t26 0t26 0M98 42q13-9 26 0t26 0t26 0t26 0M98 58q13-9 26 0t26 0t26 0t26 0M98 74q13-9 26 0t26 0t26 0t26 0"/></g><g fill="#2b3a67" text-anchor="middle" font-weight="600"><text id="day" x="50" y="50" font-size="14"></text><text id="year" x="50" y="64" font-size="12"></text></g></svg>
+        </div>
+        <p class="to"><span>Ayushi Raj</span><span>Software and AI engineer</span><a href="mailto:ayushi.big.0.energy@gmail.com">ayushi.big.0.energy<wbr>@gmail.com</a></p>
+      </div>
+    </form>
+    <div class="actions"><button class="btn dark" type="submit" form="card">Post it</button><button class="btn" id="copy" type="button">Copy my email</button></div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+</main>
+
+<dialog class="cinema" id="cinema" aria-labelledby="film">
+  <div class="film-bar"><h2 id="film"></h2><button class="btn small" id="shut" type="button">Close</button></div>
+  <div class="screen" id="screen"></div>
+  <p>Video not loading? <a id="yt" target="_blank" rel="noopener">Watch it on YouTube</a></p>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
